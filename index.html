@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宮崎日本大学高等学校 学則</title>
+<style>
+  :root {
+    --navy: #1a1a2e;
+    --navy-light: #2d2d4e;
+    --gold: #c8a96e;
+    --gold-light: #e8d5a8;
+    --bg: #f8f6f0;
+    --text: #1e1e1e;
+    --text-light: #555;
+    --border: #ddd8cc;
+    --section-bg: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  /* ヘッダー */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(200,169,110,0.04) 40px,
+      rgba(200,169,110,0.04) 80px
+    );
+  }
+  header .school-name {
+    font-size: clamp(13px, 3.5vw, 15px);
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  header h1 {
+    font-size: clamp(28px, 8vw, 42px);
+    letter-spacing: 0.4em;
+    font-weight: normal;
+    position: relative;
+    margin-bottom: 16px;
+  }
+  header .gold-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  header .edition {
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+    position: relative;
+  }
+
+  /* 目次 */
+  nav.toc {
+    background: var(--navy-light);
+    padding: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  nav.toc .toc-title {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  nav.toc ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  nav.toc ul li a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 2px;
+    display: block;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  }
+  nav.toc ul li a:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  /* メインコンテンツ */
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  /* セクション */
+  .chapter {
+    margin-top: 40px;
+    background: var(--section-bg);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+    scroll-margin-top: 80px;
+  }
+  .chapter-header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .chapter-num {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    min-width: 32px;
+  }
+  .chapter-title {
+    font-size: clamp(15px, 4vw, 18px);
+    letter-spacing: 0.15em;
+    font-weight: normal;
+  }
+  .chapter-body {
+    padding: 24px;
+  }
+
+  /* 見出し */
+  h2 {
+    font-size: clamp(14px, 3.5vw, 16px);
+    letter-spacing: 0.1em;
+    color: var(--navy);
+    border-left: 3px solid var(--gold);
+    padding: 8px 14px;
+    margin: 28px 0 14px;
+    background: rgba(26,26,46,0.03);
+    font-weight: normal;
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 14px;
+    color: var(--navy-light);
+    margin: 18px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--border);
+    font-weight: normal;
+    letter-spacing: 0.05em;
+  }
+
+  /* テキスト */
+  p, .article { margin-bottom: 12px; font-size: 15px; }
+  .indent1 {
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    position: relative;
+  }
+  .indent2 {
+    padding-left: 36px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-light);
+  }
+  .notice {
+    background: rgba(200,169,110,0.1);
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  }
+  .notice strong { color: var(--navy); }
+  .prohibition {
+    background: rgba(200,40,40,0.04);
+    border-left: 3px solid #c84040;
+    padding: 10px 16px;
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  hr.section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* フッター */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  }
+
+  /* スマホ最適化 */
+  @media (max-width: 480px) {
+    header { padding: 36px 16px 28px; }
+    .chapter-body { padding: 16px; }
+    nav.toc { padding: 16px; }
+    body { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="school-name">宮崎日本大学高等学校</div>
+  <h1>学　則</h1>
+  <div class="gold-line"></div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#s1">建学の精神</a></li>
+    <li><a href="#s2">学則（抄）</a></li>
+    <li><a href="#s3">生徒の心得</a></li>
+    <li><a href="#s4">生徒会規約</a></li>
+    <li><a href="#s5">議会規則</a></li>
+    <li><a href="#s6">選挙管理委員会</a></li>
+    <li><a href="#s7">専門委員会</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ===== 建学の精神 ===== -->
+<section class="chapter" id="s1">
+  <div class="chapter-header">
+    <span class="chapter-num">01</span>
+    <span class="chapter-title">建学の精神・校訓・学風</span>
+  </div>
+  <div class="chapter-body">
+    <h2>建学の精神</h2>
+    <p>日本大学の付属高校であり「日本精神にもとづき，道統をたつとび，憲章にしたがい自主創造の気風をやしない，文化の進展をはかり，世界の平和と人類の福祉に寄与する」という大学の建学の精神を踏襲する。</p>
+
+    <h2>校訓　明剛直</h2>
+    <p>本校は，日本大学の教育理念である「自主創造」（自ら学ぶ・自ら考える・自ら道を開く）を達成するために，校訓として「明・剛・直」を掲げて，社会的な視座に立ち，高い志と国際的素養を持った人材を育成します。</p>
+
+    <h3>■ 明（めい・明るく）</h3>
+    <p>若人の純真明朗とは，未だ成人社会の汚濁にまみれぬ貴いものである。</p>
+    <p class="indent1">（解釈）明には，物事の筋道を見分ける知力を意味する。社会がいかに変化しても知力を身につけ真理を求めて常に学び続けることが，自分の可能性を大きく広げることになる。個の知を磨き続け聡明な人に成長してほしい。</p>
+
+    <h3>■ 剛（ごう・つよく）</h3>
+    <p>巧言令色，仁鮮き者の多い世にあっては，剛毅朴訥こそ仁に近いものとされる。</p>
+    <p class="indent1">（解釈）仁とは，相手の立場や気持ちを優しく思いやれる人のことであり，剛毅朴訥とは，意志が強く何事にも屈せず，飾り気のないことである。人間力の高さは，意志の強さと他者への思いやりと謙虚さである。剛い自分に成長してゆこう。</p>
+
+    <h3>■ 直（ちょく・真直ぐに）</h3>
+    <p>無限の可能性を秘める青年は，その理想実現を目指して真直ぐにわき目もふらずに走れ。</p>
+    <p class="indent1">（解釈）自己実現に向けて，自ら課題を設定し目前の「今やるべきこと」に真っ直ぐ，素直に，愚直に，ただひたすらに諸問題に挑んでほしい。</p>
+    <p class="indent1">（校訓制定）第２代校長　野村憲一郎　／　（解釈）第12代校長　間野寛樹</p>
+
+    <h2>学風</h2>
+    <p>志操堅固，穏健着実，中正不偏。</p>
+  </div>
+</section>
+
+<!-- ===== 学則（抄） ===== -->
+<section class="chapter" id="s2">
+  <div class="chapter-header">
+    <span class="chapter-num">02</span>
+    <span class="chapter-title">学則（抄）</span>
+  </div>
+  <div class="chapter-body">
+    <h2>第１章　総則</h2>
+    <p class="article">第１条　本校は教育基本法および学校教育法の精神にのっとり，中学校の教育の基礎の上に心身の発達に応じて高等教育を施すことを目的とする。</p>
+
+    <h2>第２章　修業年限，学期および休日</h2>
+    <p class="article">第２条　本校の修業年限は３ヶ年とする。</p>
+    <p class="article">第３条　学年は４月１日に始まり，翌年３月31日に終る。</p>
+    <p class="article">第４条　学年を分けて次の３学期とする。</p>
+    <p class="indent1">第１学期　４月１日から８月31日まで</p>
+    <p class="indent1">第２学期　９月１日から12月31日まで</p>
+    <p class="indent1">第３学期　１月１日から３月31日まで</p>
+    <p class="indent1">校長は，特別の事情があるときは，理事長の承認を得て学期の期間を変更することができる。</p>
+    <p class="article">第５条　学校の休業日は，次のとおりとする。</p>
+    <p class="indent1">⑴　国民の祝日に関する法律に規定する休日</p>
+    <p class="indent1">⑵　土曜日・日曜日</p>
+    <p class="indent1">⑶　学校創立記念日（毎年度４月25日）</p>
+    <p class="indent1">⑷　春期休業日　３月17日から４月７日まで</p>
+    <p class="indent1">⑸　夏期休業日　８月１日から８月31日まで</p>
+    <p class="indent1">⑹　冬期休業日　12月23日から１月７日まで</p>
+    <p class="article">第６条　学校長は，必要に応じ休業日を変更し，又臨時休業を行うことができる。</p>
+
+    <h2>第６章　入学，退学，転学，留学および休学</h2>
+    <p class="article">第18条　生徒の保護者又は保証人がその住所氏名を変更し，又は改印したときは直ちに学校長に届け出なくてはならない。</p>
+    <p class="article">第19条　疾病その他やむを得ない事由により生徒を退学させようとするときは，保護者より願い出て，許可を受けなくてはならない。</p>
+    <p class="article">第20条　学校長は，次の各号の１に該当するものは，退学を命ずることがある。</p>
+    <p class="indent1">⑴　性行不良で改善の見込みが無いと認めた者</p>
+    <p class="indent1">⑵　成業の見込みがないと認めた者</p>
+    <p class="indent1">⑶　出席が常でない者</p>
+    <p class="indent1">⑷　学校の秩序を著しく乱した者</p>
+    <p class="indent1">⑸　正当な理由なく所定の手続きを行わずに校納金を６か月以上滞納し，その後においても納入の見込みがないと認められる者</p>
+    <p class="indent1">⑹　その他学校長が在学継続を不適当と認めた者</p>
+    <p class="article">２　校長は，次の各号の一に該当する者に対し，出校停止を命ずることができる。</p>
+    <p class="indent1">⑴　正当な理由なく所定の手続きを行わずに校納金を３か月以上滞納し，その後においても納入の見込みがないと認められる者</p>
+    <p class="indent1">⑵　所定の手続きにより延納願いを提出した者で納入計画に従った納入ができない者</p>
+    <p class="article">第21条　生徒が疾病その他やむを得ない事故により欠席が長期にわたるときは，保護者より学校長に１ヶ年以内の休学を願い出ることができる。</p>
+    <p class="article">第22条　学校長は，教育上有益と認めるときは，生徒が外国の高等学校に留学することを許可することができる。</p>
+    <p class="indent1">２　学校長は，前項により許可された生徒について，外国の高等学校における履修を高等学校における履修とみなし，30単位を超えない範囲で単位の修得を認定することができる。</p>
+    <p class="indent1">３　学校長は，前項により単位の修得を認定された生徒について，学年の途中においても，各学年の課程を終了又は卒業を認めることができる。</p>
+
+    <h2>第７章　賞罰</h2>
+    <p class="article">第23条　学校長は教育上必要と認めたときは生徒に対し褒賞又は懲戒を行うことがある。</p>
+    <p class="indent1">２　懲戒を分けて訓告及び停学の２種とする。</p>
+
+    <h2>第８章　校納金</h2>
+    <p class="article">第26条　本校に在学する者は，授業料を納入しなければならない。</p>
+    <div class="notice">
+      <strong>転退学・休学の場合：</strong>当該年度の授業料を，在籍月数で按分した額に減額する。ただし，手続きをとらずに全日欠席した場合はこの限りでない。（取扱規程 第６条）
+    </div>
+    <div class="notice">
+      <strong>延納について：</strong>校納金を期日までに納入できない場合は，理由及び納入計画を明記した延納願いを提出し，理事長及び校長の承認を得なければならない。（取扱規程 第８条）
+    </div>
+  </div>
+</section>
+
+<!-- ===== 生徒の心得 ===== -->
+<section class="chapter" id="s3">
+  <div class="chapter-header">
+    <span class="chapter-num">03</span>
+    <span class="chapter-title">生徒の心得</span>
+  </div>
+  <div class="chapter-body">
+
+    <h2>１　学習</h2>
+    <h3>⑴　学習の心構え</h3>
+    <p class="indent1">①　毎朝８時15分までには必ず登校し，授業の準備をする。</p>
+    <p class="indent1">②　授業の開始・終了時は全員起立して礼。授業中は礼儀正しく，姿勢・挙動が軽率にならないようにする。教室内では勝手に座席を変更しない。</p>
+    <p class="indent1">③　予習・復習を十分にして，真剣な態度で学習をする。</p>
+    <h3>⑵　考査</h3>
+    <p class="indent1">①　各学期の期末には定期考査を行う。１，２学期には中間考査も行う。</p>
+    <p class="indent1">②　①のほか，実力考査・模擬考査を行う。</p>
+    <p class="indent1">③　各教科の成績判定の基準は内規による。</p>
+    <div class="notice"><strong>不正行為禁止：</strong>不正行為をした者は校則によって指導され，その教科の評点は与えられない。</div>
+    <p class="indent1">⑤　テスト中は文房具類一切の貸借は許されない。</p>
+    <p class="indent1">⑥　教科書・ノート・かばん類はすべて後の棚に置き，自席に置いてはならない。</p>
+
+    <h2>２　礼儀</h2>
+    <p class="indent1">⑴　日常，礼儀正しく節度を保ち明るく品位のある行動をとる。</p>
+    <p class="indent1">⑵　「おはようございます」「さようなら」「ありがとうございました」を大きな声で言う。</p>
+    <p class="indent1">⑶　保護者，先生，長上に対する礼儀は常に謙譲の念をもって丁寧にする。</p>
+    <p class="indent1">⑷　校内外を問わず先生，長上に対して礼をする。</p>
+    <p class="indent1">⑸　外来者に対しても丁寧に会釈をする。</p>
+    <p class="indent1">⑹　廊下などですれちがうときは，お互いに会釈をする。</p>
+    <p class="indent1">⑺　職員室等に入室する際は許可を得たのちにする。</p>
+
+    <h2>３　校内生活</h2>
+    <p class="indent1">⑴　登下校は正門・東門を利用する。</p>
+    <p class="indent1">⑵　ホームルーム開始時に入室していない者は遅刻とする。（８:15登校　ＨＲ着席８:20）</p>
+    <p class="indent1">⑶　遅刻者は遅刻届を学級担任に提出後，入室許可証を教科担任に提出する。</p>
+    <p class="indent1">⑷　登校してから下校するまでの間に無断で校外に出ない。外出・早退の必要が生じたときは，学級担任の許可を受ける。</p>
+    <p class="indent1">⑸　放課後は用事のすみ次第下校する。<br>最終下校時刻：平日20時30分，土日祝日17時。</p>
+    <p class="indent1">⑹　校舎内は右側を静かに歩き，みだりに走行しない。</p>
+    <p class="indent1">⑺　校内では疾走・放歌・高声・口笛などの喧騒な挙動をしない。</p>
+    <p class="indent1">⑻　外来者を無断で校内に誘致しない。</p>
+    <p class="indent1">⑼　校舎，教室，体育施設など無断で使用・立ち入りしない。必ず関係の先生の許可を得る。</p>
+    <p class="indent1">⑽　学校の施設・設備備品は大切に使用し，万一破損した場合は直ちに学級担任に届け出る。</p>
+    <p class="indent1">⑾　休日・休業日の校舎および施設の使用は事前に届け出許可をうけておく。</p>
+    <p class="indent1">⑿　掲示，掲示物，印刷物はすべて学校長の許可を受けてから掲示・配布する。</p>
+    <p class="indent1">⒀　食事は定められた時刻に教室および食堂でとる。<br>食堂利用時間：昼休み12:30〜13:15</p>
+    <div class="notice"><strong>携帯電話：</strong>校内での使用を禁止する。</div>
+    <p class="indent1">⒂　自販機：休み時間・放課後のみ使用可。使用後の容器等は必ず所定の場所に入れる。</p>
+
+    <h2>４　校外生活</h2>
+    <p class="indent1">⑴　外出の際は原則として制服を着用し，必ず学生証（身分証明書）を携行する。</p>
+    <p class="indent1">⑵　外出する際は家人に行く先，用件，帰宅予定時刻を必ず告げて出かける。</p>
+    <p class="indent1">⑶　夜間外出はしない。やむを得ないときは午後９時まで，それ以後は保護者同伴とする。</p>
+    <p class="indent1">⑷　外泊は原則として一切しない。</p>
+    <p class="indent1">⑸　生徒として好ましくない場所に立ち入らない。</p>
+    <p class="indent1">⑹　諸種の催し物にみだりに出場しない。（学校へ届け出る）</p>
+    <p class="indent1">⑺　交友はお互いに相手の人格と立場を尊重し，軽はずみな行動にならぬようにしよう。</p>
+    <p class="indent1">⑻　アルバイトは必ず生徒指導部へ届け出，許可を得ること。</p>
+    <p class="indent1">⑼　運転免許取得（３年）は必ず生徒指導部に届け出，許可を得ること。</p>
+
+    <h2>５　通学</h2>
+    <p class="indent1">⑴　公共の交通機関・道路を利用する社会の一員としての自覚をもち，他の利用者に迷惑をかけないようにする。</p>
+    <p class="indent1">⑵　電車・バス利用者はエチケットを守り，体の不自由な人・老人・子供等には席をゆずる。</p>
+    <p class="indent1">⑶　通学手段は徒歩・バス・電車・自転車とし，オートバイなどの免許を必要とする乗り物での通学は許可しない。</p>
+    <p class="indent1">⑷　横断歩道橋を必ず通る。</p>
+    <h3>⑸　自転車通学者の厳守事項</h3>
+    <p class="indent2">ア　信号・標識・標示に従う。</p>
+    <p class="indent2">イ　自転車道・自転車レーンを通行する。</p>
+    <p class="indent2">ウ　右・左折の場合は必ず前後の安全を確認する。</p>
+    <p class="indent2">エ　２人乗り・並列進行・傘さし運転・無灯火運転はしない。</p>
+    <p class="indent2">オ　スマートフォン・イヤホンを使用しながらの運転は禁止。</p>
+    <p class="indent2">カ　校内では自転車置場の所定の位置におき，ツーロックをすること。</p>
+    <p class="indent2">キ　学校敷地内では自転車を降りて押していくこと。</p>
+    <p class="indent2">ク　自転車通学許可願により登録し，許可ステッカーを必ず貼ること。</p>
+
+    <h2>６　保健衛生</h2>
+    <p class="indent1">⑴　身体を常に清潔に保つよう留意する。</p>
+    <p class="indent1">⑵　校内で休養または治療を要する事故が発生した場合は，授業担当先生もしくは学級担任に直ちに申し出る。</p>
+    <p class="indent1">⑶　教室・校庭は常に清潔に保つため，紙や鉛筆くずを捨てない。</p>
+    <p class="indent1">⑷　トイレは清潔にするよう特に清掃・消毒に留意する。</p>
+
+    <h2>７　容儀</h2>
+    <h3>⑴　服装</h3>
+    <p>学校指定の制服を着用し，校内外問わず正しく着用すること。</p>
+    <h3>男子・タイプＢ②</h3>
+    <p class="indent1">冬服：カッターシャツ，ネクタイ，ブレザー，ズボン，靴下（黒・紺），黒のローファー</p>
+    <p class="indent1">合服：カッターシャツ，ネクタイ，ズボン，靴下（黒・紺），黒のローファー</p>
+    <p class="indent1">夏服：カッターシャツ，ズボン，靴下（黒・紺），黒のローファー</p>
+    <div class="notice">※巻きネクタイ・シャツ出し厳禁。腰パン・ベルトたらし禁止。</div>
+    <h3>女子・タイプＢ①</h3>
+    <p class="indent1">冬服：ブラウス，リボン，ベストまたはセーター，ブレザー，スカート，紺ソックス，黒ローファー</p>
+    <p class="indent1">合服：ブラウス，リボン，ベスト，スカート，紺ソックス，黒ローファー</p>
+    <p class="indent1">夏服：ブラウス（白・水色）リボン付き，スカート，白ソックス，黒ローファー</p>
+    <div class="notice">※スカートは膝にかかる長さ。指定外のもの着用禁止。</div>
+    <h3>⑵　頭髪</h3>
+    <p class="indent1"><strong>男子：</strong>前髪は目元にかからない長さ。耳・えり足は短く。パーマ・脱色・染色・ツーブロック・フェード禁止。ヒゲを剃る。カラーコンタクト禁止。</p>
+    <p class="indent1"><strong>女子：</strong>前髪は目元にかからない長さ。肩にかかる場合は結ぶ。パーマ・脱色・染色・エクステ・カラーコンタクト禁止。化粧（眉描き・まつ毛エクステ・色つきリップ）禁止。</p>
+    <h3>⑶　容儀違反による特別指導</h3>
+    <p class="indent1">①　生徒指導部で指導後，学習室にて自学自習。（学習室指導）</p>
+    <p class="indent1">②　帰宅を命じ，正しい姿に整えたのち再び登校させる。（帰宅指導）</p>
+    <p class="indent1">③　違反のたび重なる者，指導に従えない者は特別指導（段階的指導）を行う。</p>
+    <h3>⑷　所持品</h3>
+    <p class="indent1">①　所持品にはすべて記名をする。</p>
+    <p class="indent1">②　学校指定のバッグ・カバンを使用する。</p>
+    <p class="indent1">③　学校生活に必要なもの以外は持ってこない。（化粧品・マンガ・トランプ等は禁止）</p>
+    <p class="indent1">④　所持品は常に持ちかえり，校内に残さない。</p>
+    <p class="indent1">⑤　携帯電話は持ち込み可だが，校内での携帯および使用は禁止する。</p>
+
+    <h2>８　諸届・諸願</h2>
+    <h3>⑴　学級担任を経由するもの</h3>
+    <p class="indent1">遅刻・早退届，校具破損届，旅行届（学割），住所変更届，休学願，復学願，転（退）学願，外出許可願，異装許可願，自宅外通学許可願，アルバイト許可願，運転免許受験願・取得届，自転車通学許可願</p>
+    <h3>⑵　部活動部長（顧問）を経由するもの</h3>
+    <p class="indent1">公欠願，特別練習許可願</p>
+    <h3>⑶　事務局を経由するもの</h3>
+    <p class="indent1">身分証明書，在学証明書，通学証明書，成績証明書</p>
+    <h3>⑷　欠席（忌引）の際の連絡</h3>
+    <p class="indent1">欠席１週間以上は医師の診断書を添える。定期考査中の欠席も医師の診断書を提出する。</p>
+    <p class="indent1">忌引日数：父母（７日），祖父母・兄弟・姉妹（３日），曾祖父母・伯叔父母・同居親族（１日）</p>
+
+    <h2>９　懲戒にあたいする行為</h2>
+    <p>下記の諸行為はいかなる場合でも厳にこれを禁ずる。万一犯した者は校則によって懲戒に処せられる。</p>
+    <div class="prohibition">喫煙および喫煙器具の所持，傍観。</div>
+    <div class="prohibition">飲酒，覚醒剤等の使用または所持。</div>
+    <div class="prohibition">恐かつ，脅迫，暴力行為（いじめ），凶器所持およびとばく行為，幇助。</div>
+    <div class="prohibition">交通違反，交通事故，不正乗車。</div>
+    <div class="prohibition">窃盗（万引）。</div>
+    <div class="prohibition">盛り場徘徊，禁止場所への出入り。</div>
+    <div class="prohibition">不良交遊，不純異性交遊，およびわいせつ行為。</div>
+    <div class="prohibition">怠学，家出，外泊，夜間外出。</div>
+    <div class="prohibition">教師侮辱（暴言）。</div>
+    <div class="prohibition">容儀違反（服装，頭髪，所持品等）。</div>
+    <div class="prohibition">無届行為（免許取得，アルバイト，その他届け出義務）。</div>
+    <div class="prohibition">無断欠席，無断早退，無断外出。</div>
+    <div class="prohibition">カンニング（試験時の不正行為）。</div>
+    <div class="prohibition">器物破損（懲戒と自己弁償がともなう）。</div>
+    <div class="prohibition">刺青，タトゥー。</div>
+    <div class="prohibition">ＳＮＳ行為（誹謗中傷書き込み・無断写真・動画掲載等）。</div>
+    <div class="prohibition">その他，校則，生徒心得の違反。</div>
+
+    <h2>10　学校いじめ防止基本方針</h2>
+    <p>いじめについては，本校の「学校いじめ防止基本方針」により対応する。</p>
+  </div>
+</section>
+
+<!-- ===== 生徒会規約 ===== -->
+<section class="chapter" id="s4">
+  <div class="chapter-header">
+    <span class="chapter-num">04</span>
+    <span class="chapter-title">生徒会規約</span>
+  </div>
+  <div class="chapter-body">
+    <p style="color:var(--text-light);font-size:13px;margin-bottom:16px;">（令和４年３月31日改正）</p>
+
+    <h2>第１章　総則</h2>
+    <p class="article">第１条　本会は，宮崎日本大学高等学校生徒会と称する。</p>
+    <p class="article">第２条　本会は，本校の教育方針にのっとり，全生徒の協同生活の充実を図り中道を歩んで極端に走らず，穏健着実をモットーとして，健全明朗なる学園の建設に努めるとともに，生徒相互の人格を高め，自主・自律の精神を養い，もって有為なる社会人としての基礎を育成することを目的とする。</p>
+    <p class="article">第３条　本会は，本校生徒全員を会員とし，教職員は顧問として参加する。</p>
+    <p class="article">第４条　本会の権限は，すべて学校長より委任されたものであり，その決議事項は，すべて学校長の承認を得るものとする。</p>
+    <p class="article">第５条　全会員は平等の権利をもち，生徒議会および総務委員会の決定事項を平和的・民主的に遵守し，これに違反した者に対しては，生徒議会の議決を経て本会は注意を喚起する義務をもつ。</p>
+
+    <h2>第２章　権利および義務</h2>
+    <p class="article">第６条　すべて会員は，本会の役員を選挙しみずから選挙され，もしくはこれを罷免することができる。</p>
+    <p class="article">第７条　すべて会員は，毎月一定額の会費を納入する義務をもつ。</p>
+    <p class="article">第８条　すべて会員は，生徒会に関する書類を民主的な方法により，随時閲覧して活動の報告を受ける権利を有する。</p>
+    <p class="article">第９条　すべて会員は会議体内における正当な演説・討論または表決について会議体外で責任を問われない。</p>
+    <p class="article">第10条　すべて会員は，該当する会議に正当な理由なくして欠席することはできない。欠席する場合は，議長，総務委員長，その他責任者の承認を得，かつ委任状を提出するものとする。</p>
+
+    <h2>第３章　組織</h2>
+    <p class="article">第11条　本会は，その運営のために次の機関を置く。</p>
+    <p class="indent1">⑴　生徒議会　　⑵　総務委員会　　⑶　選挙管理委員会</p>
+    <h3>第１節　生徒議会</h3>
+    <p class="article">第12条　生徒議会は，本会における最高の議決機関である。ただし，議決事項は学校長の承認を得なければならない。</p>
+    <p class="article">第13条　生徒議会は各学級委員長をもって構成し，生徒議会議員は学校長がこれを任命する。</p>
+    <p class="article">第14条　生徒議会は総務委員会がこれを招集する。議員の３分の１の請求があった場合は招集しなければならない。</p>
+    <p class="article">第15条　生徒議会の会議は公開とする。</p>
+    <p class="article">第17条　生徒議会は，議員の３分の２以上が出席して，過半数による議決を必要とする。</p>
+    <p class="article">第18条　議長および副議長は議員の互選により選出する。</p>
+    <p class="article">第19条　議長および副議長の任期は１年間とし，書記は議長が任命する。</p>
+    <h3>第２節　総務委員会</h3>
+    <p class="article">第22条　総務委員会は，本会の最高執行機関であり，本会の代表，議会事項の処理，議案の作成を行う権限を有する。</p>
+    <p class="article">第23条　総務委員会は第１・２・３学年各７名，計21名をもって構成する。</p>
+    <p class="article">第27条　総務委員の任期は１ヶ年とする。</p>
+
+    <h2>第４章　協議会</h2>
+    <p class="article">第36条　協議会は，生徒議会議長・副議長および総務委員長・副委員長と学校側代表者とにより構成し，必要に応じて開くことができる。</p>
+
+    <h2>第５章　会計</h2>
+    <p class="article">第37条　本会の予算は，総務委員会が立案し，生徒議会が学校長の承認を得て決定する。</p>
+    <p class="article">第39条　本会の会計状況については，毎年１回会計監査を経たのちに生徒議会に報告し，その承認を得なければならない。</p>
+    <p class="article">第40条　本会の会計年度は４月１日に始まり，翌年３月31日までとする。</p>
+
+    <h2>第６章　改正</h2>
+    <p class="article">第41条　本会規約の改正は，生徒議会議員総数の３分の２以上の賛成により発議し，全会員への提案，無記名投票による３分の２以上の賛成を経て学校長の承認を得て行われる。</p>
+    <p style="color:var(--text-light);font-size:13px;margin-top:16px;">付則　本規約は，令和４年３月31日に制定し，同日より施行する。</p>
+  </div>
+</section>
+
+<!-- ===== 議会規則 ===== -->
+<section class="chapter" id="s5">
+  <div class="chapter-header">
+    <span class="chapter-num">05</span>
+    <span class="chapter-title">生徒会議会規則（抜粋）</span>
+  </div>
+  <div class="chapter-body">
+    <p class="article">第１条　本規則は，生徒会規約第３章第１節第21条の規定に基づいてこれを定める。</p>
+    <p class="article">第２条　生徒議会は原則として毎月１回定例会を開き，必要に応じて臨時に開会することができる。</p>
+    <h2>第３条　生徒議会の権限</h2>
+    <p class="indent1">⑴　一般的議案の審議決定</p>
+    <p class="indent1">⑵　クラブの実情調査</p>
+    <p class="indent1">⑶　特別委員会・選挙管理委員会委員の選出</p>
+    <p class="indent1">⑷　議員の３分の２以上の賛成による総務委員のリコール</p>
+    <p class="indent1">⑸　生徒会規約改正の発議成立</p>
+    <p class="article">第６条　表決は原則として挙手により，必要に応じて記名投票によるものとする。可否同数の場合は議長が決する。</p>
+    <h2>第17条　懲罰の種類</h2>
+    <p class="indent1">⑴　議会に対する陳情　　⑵　姓名の校内の掲示　　⑶　議会より除名</p>
+    <p style="color:var(--text-light);font-size:13px;margin-top:16px;">本規則は，令和４年３月31日に制定・施行。</p>
+  </div>
+</section>
+
+<!-- ===== 選挙管理委員会規則 ===== -->
+<section class="chapter" id="s6">
+  <div class="chapter-header">
+    <span class="chapter-num">06</span>
+    <span class="chapter-title">生徒会選挙管理委員会規則（抜粋）</span>
+  </div>
+  <div class="chapter-body">
+    <p class="article">第２条　生徒会の会員は平等の選挙権および被選挙権を有する。</p>
+    <p class="article">第６条　選挙管理委員会は，第１・２学年各３名，第３学年４名，計10名をもって構成する。</p>
+    <p class="article">第10条　総務委員の選挙は，各学年単位を１区とする。</p>
+    <p class="article">第13条　投票における記載法は１名単記無記名投票とする。</p>
+    <p style="color:var(--text-light);font-size:13px;margin-top:16px;">本規則は，令和４年３月31日に制定・施行。</p>
+  </div>
+</section>
+
+<!-- ===== 専門委員会規則 ===== -->
+<section class="chapter" id="s7">
+  <div class="chapter-header">
+    <span class="chapter-num">07</span>
+    <span class="chapter-title">生徒会専門委員会規則（抜粋）</span>
+  </div>
+  <div class="chapter-body">
+    <p class="article">第２条　専門委員会に属する各委員会は，それぞれ各学年の学級会の該当委員のうちの１名をもって構成する。</p>
+    <h2>各委員会の業務</h2>
+    <p class="indent1"><strong>①　風紀委員会：</strong>校規・校則の遵守，服装・容儀の端正，公衆道徳・交通道徳の実践</p>
+    <p class="indent1"><strong>②　美化委員会：</strong>校舎内外の美化整頓（緑化・清掃等）</p>
+    <p class="indent1"><strong>③　保健・体育委員会：</strong>校内環境衛生の整備，健康管理計画の立案・運営</p>
+    <p class="indent1"><strong>④　図書委員会：</strong>読書意欲の向上，学校図書館の円滑な運営</p>
+    <p style="color:var(--text-light);font-size:13px;margin-top:16px;">本規則は，令和４年３月31日に制定・施行。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>宮崎日本大学高等学校</p>
+</footer>
+
+</body>
+</html>
